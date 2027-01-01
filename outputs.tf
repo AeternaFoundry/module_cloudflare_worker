@@ -14,6 +14,10 @@ output "workers_deployed_on" {
   description = "Map of deployed_on values across all workers, keyed the same as var.workers except keys with no deployed_on are omitted"
   value       = { for k, v in cloudflare_worker.workers : k => v.deployed_on if v.deployed_on != null && length(v.deployed_on) > 0 }
 }
+output "workers_force" {
+  description = "Map of force values across all workers, keyed the same as var.workers except keys with no force are omitted"
+  value       = { for k, v in cloudflare_worker.workers : k => v.force if v.force != null }
+}
 output "workers_logpush" {
   description = "Map of logpush values across all workers, keyed the same as var.workers except keys with no logpush are omitted"
   value       = { for k, v in cloudflare_worker.workers : k => v.logpush if v.logpush != null }
@@ -25,6 +29,10 @@ output "workers_name" {
 output "workers_observability" {
   description = "Map of observability values across all workers, keyed the same as var.workers except keys with no observability are omitted"
   value       = { for k, v in cloudflare_worker.workers : k => v.observability if v.observability != null && length(v.observability) > 0 }
+}
+output "workers_previews_base_config" {
+  description = "Map of previews_base_config values across all workers, keyed the same as var.workers except keys with no previews_base_config are omitted"
+  value       = { for k, v in cloudflare_worker.workers : k => v.previews_base_config if v.previews_base_config != null && length(v.previews_base_config) > 0 }
 }
 output "workers_references" {
   description = "Map of references values across all workers, keyed the same as var.workers except keys with no references are omitted"
